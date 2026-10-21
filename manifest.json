@@ -1,0 +1,35 @@
+{
+  "blockId": "platgdia-ceamsa/grafana:1.0.0",
+  "name": "PlatGDIA CEAMSA Grafana",
+  "description": "Panel de visualización Grafana preconfigurado con dashboards de monitorización de pH real vs predicho, dosificación de ácido y alertas de proceso CEAMSA.",
+  "category": "Visualización",
+  "tags": ["grafana", "dashboard", "ph", "visualizacion", "ceamsa"],
+  "inputs": [
+    {
+      "name": "db_connection",
+      "type": "mysql",
+      "description": "Conexión a MariaDB con datos reales y predicciones"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "dashboard",
+      "type": "http",
+      "description": "Interfaz web Grafana en puerto 3000"
+    }
+  ],
+  "ports": [
+    {
+      "name": "http",
+      "port": 3000,
+      "protocol": "HTTP"
+    }
+  ],
+  "image": "platgdia-ceamsa/grafana:1.0.0",
+  "language": "yaml",
+  "env": [
+    {"name": "GF_SECURITY_ADMIN_PASSWORD", "required": false, "default": "admin"},
+    {"name": "GF_SECURITY_ADMIN_USER",     "required": false, "default": "admin"},
+    {"name": "DB_PASSWORD",                "required": true}
+  ]
+}
