@@ -1,4 +1,4 @@
-FROM grafana/grafana:latest
+FROM grafana/grafana:11.2.0
 
 USER root
 COPY src/provisioning /etc/grafana/provisioning

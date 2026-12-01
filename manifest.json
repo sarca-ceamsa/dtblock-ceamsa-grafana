@@ -1,9 +1,15 @@
 {
   "blockId": "platgdia-ceamsa/grafana:1.0.0",
   "name": "PlatGDIA CEAMSA Grafana",
-  "description": "Panel de visualización Grafana preconfigurado con dashboards de monitorización de pH real vs predicho, dosificación de ácido y alertas de proceso CEAMSA.",
+  "description": "Panel de visualización Grafana preconfigurado con dashboards de monitorización de variables de proceso reales vs predichas y alertas CEAMSA.",
   "category": "Visualización",
-  "tags": ["grafana", "dashboard", "ph", "visualizacion", "ceamsa"],
+  "tags": [
+    "grafana",
+    "dashboard",
+    "monitoring",
+    "visualizacion",
+    "ceamsa"
+  ],
   "inputs": [
     {
       "name": "db_connection",
@@ -28,8 +34,19 @@
   "image": "platgdia-ceamsa/grafana:1.0.0",
   "language": "yaml",
   "env": [
-    {"name": "GF_SECURITY_ADMIN_PASSWORD", "required": false, "default": "admin"},
-    {"name": "GF_SECURITY_ADMIN_USER",     "required": false, "default": "admin"},
-    {"name": "DB_PASSWORD",                "required": true}
+    {
+      "name": "GF_SECURITY_ADMIN_PASSWORD",
+      "required": false,
+      "default": "admin"
+    },
+    {
+      "name": "GF_SECURITY_ADMIN_USER",
+      "required": false,
+      "default": "admin"
+    },
+    {
+      "name": "DB_PASSWORD",
+      "required": true
+    }
   ]
 }
