@@ -3,7 +3,7 @@
 Panel de visualización Grafana preconfigurado con los dashboards del sistema CEAMSA.
 
 ## Dashboards incluidos
-- **Acid Monitor** — monitorización de dosificación de ácido y alarmas
+- **Process Monitor** — monitorización de variables de proceso reales vs predichas y alarmas
 - pH real vs pH predicho por ml-pectina
 
 ## Datasource
