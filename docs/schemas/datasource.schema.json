@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DTBlock CEAMSA Grafana - Esquema de datasource de aprovisionamiento",
+  "type": "object",
+  "required": ["apiVersion", "datasources"],
+  "properties": {
+    "apiVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "datasources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "type", "url", "database", "user"],
+        "properties": {
+          "name": { "type": "string" },
+          "type": { "type": "string" },
+          "url": { "type": "string" },
+          "database": { "type": "string" },
+          "user": { "type": "string" },
+          "isDefault": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}
