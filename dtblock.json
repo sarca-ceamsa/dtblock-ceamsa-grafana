@@ -1,0 +1,66 @@
+{
+    "schema_version":  "1.1",
+    "id":  "ceamsa.grafana",
+    "nombre":  "CEAMSA Grafana",
+    "version":  "1.0.1",
+    "socio":  "CEAMSA",
+    "estado":  "en_desarrollo",
+    "descripcion":  "Panel de visualización Grafana 11.6.0 preconfigurado con datasource MariaDB y dashboards comparativos entre variables reales de proceso y predicciones del gemelo digital.",
+    "categoria":  "Visualización",
+    "etiquetas":  [
+                      "grafana",
+                      "dashboard",
+                      "visualizacion",
+                      "monitorizacion",
+                      "ceamsa"
+                  ],
+    "repositorio":  "docker.io/sarcaceamsa/platgdia-ceamsa-grafana:1.0.1",
+    "configuracion":  [
+                          {
+                              "nombre":  "GF_SECURITY_ADMIN_USER",
+                              "tipo":  "String",
+                              "valor_por_defecto":  "admin",
+                              "obligatoria":  false,
+                              "descripcion":  "Usuario administrador de Grafana."
+                          },
+                          {
+                              "nombre":  "GF_SECURITY_ADMIN_PASSWORD",
+                              "tipo":  "String",
+                              "valor_por_defecto":  null,
+                              "obligatoria":  true,
+                              "secreto":  true,
+                              "descripcion":  "Contraseña del administrador de Grafana."
+                          },
+                          {
+                              "nombre":  "DB_PASSWORD",
+                              "tipo":  "String",
+                              "valor_por_defecto":  null,
+                              "obligatoria":  true,
+                              "secreto":  true,
+                              "descripcion":  "Contraseña del datasource MariaDB."
+                          }
+                      ],
+    "interfaces":  [
+                       {
+                           "id":  "I1",
+                           "tipo":  "Salida",
+                           "medio":  "red",
+                           "protocolo":  "HTTP REST",
+                           "puerto":  3000,
+                           "canal":  "GET /api/health",
+                           "payload":  {
+                                           "descripcion":  "Estado de salud del servidor Grafana.",
+                                           "ejemplo":  {
+                                                           "database":  "ok",
+                                                           "version":  "11.6.0"
+                                                       }
+                                       }
+                       }
+                   ],
+    "dependencias":  [
+                         "ceamsa.mariadb"
+                     ],
+    "documentacion":  "README.md",
+    "licencia":  "Propietaria",
+    "contacto":  "acomesana@ceamsa.com"
+}

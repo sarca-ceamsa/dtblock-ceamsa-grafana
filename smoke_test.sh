@@ -1,5 +1,5 @@
 #!/bin/bash
-IMAGE="ceamsa/grafana:1.0.0"
+IMAGE="ceamsa/grafana:1.0.1"
 CONTAINER="ceamsa-grafana-smoke"
 
 docker run -d --name $CONTAINER \
