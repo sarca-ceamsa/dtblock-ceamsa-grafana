@@ -7,3 +7,5 @@ COPY src/logo.png /usr/share/grafana/public/img/fav32.png
 USER grafana
 
 EXPOSE 3000
+
+HEALTHCHECK --interval=15s --timeout=5s --retries=5 CMD wget -q --spider http://localhost:3000/api/health || exit 1
